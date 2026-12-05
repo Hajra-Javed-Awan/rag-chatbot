@@ -1,0 +1,4 @@
+experiment,chunk_size,top_k,hit_rate,source_hit_rate,mrr
+top1,800,1,0.95,1.0,0.95
+top3,800,3,1.0,1.0,0.967
+top5,800,5,1.0,1.0,0.967

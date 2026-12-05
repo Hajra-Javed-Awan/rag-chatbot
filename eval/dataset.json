@@ -1,0 +1,102 @@
+[
+  {
+    "question": "What information does the command `df.to_csv(\"output.csv\", index=False)` provide about the DataFrame `df`?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 4
+  },
+  {
+    "question": "What are the aggregated columns named in the melted DataFrame for \"age\" and \"income\"?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 12
+  },
+  {
+    "question": "What columns in the original DataFrame are used to create the new row index in the pivot operation?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 13
+  },
+  {
+    "question": "What function in pandas can be used to check for duplicate values in a specific column of a DataFrame?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 8
+  },
+  {
+    "question": "What is the purpose of the element in the basic HTML structure?",
+    "source": "Web Scraping.pdf",
+    "page": 1
+  },
+  {
+    "question": "What attribute in the HTML `<a>` tag is used to specify the URL of the linked document?",
+    "source": "Web Scraping.pdf",
+    "page": 3
+  },
+  {
+    "question": "What operation does the line `df_reordered = df[[\"C\", \"A\", \"B\"]]` perform on the DataFrame df?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 10
+  },
+  {
+    "question": "Which function should be used to fill missing values in a DataFrame with the mean of the column, considering only non-null values?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 7
+  },
+  {
+    "question": "What function is used for performing multiple aggregations on multiple columns in the context of the given passage?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 11
+  },
+  {
+    "question": "Which function in the given list is used to identify rows in a DataFrame that have duplicate values across specified columns?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 8
+  },
+  {
+    "question": "What is the purpose of the <ol> tag in HTML?",
+    "source": "Web Scraping.pdf",
+    "page": 2
+  },
+  {
+    "question": "What operation does the code perform to replace Delhi and Mumbai in the City column with DL and MB respectively?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 9
+  },
+  {
+    "question": "What is the title of the webpage as specified in the metadata?",
+    "source": "Web Scraping.pdf",
+    "page": 1
+  },
+  {
+    "question": "What is the purpose of using `df.isnull().sum()` in the context of handling missing values in a DataFrame?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 7
+  },
+  {
+    "question": "Which row and column index combination does `df.iat[0, 2]` represent in the DataFrame `df`?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 6
+  },
+  {
+    "question": "How does the combination of the BeautifulSoup and requests libraries facilitate web scraping for static HTML pages?",
+    "source": "Web Scraping.pdf",
+    "page": 4
+  },
+  {
+    "question": "What operation does the line `df[\"country\"]` perform on the DataFrame df?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 5
+  },
+  {
+    "question": "What method does the DataFrame library use for stacking DataFrames vertically?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 14
+  },
+  {
+    "question": "What are the two main components of a Series in Pandas?",
+    "source": "10._Pandas_Notes.pdf",
+    "page": 1
+  },
+  {
+    "question": "How does using the time.sleep() function in conjunction with BeautifulSoup (bs4) help prevent server overload when scraping websites?",
+    "source": "Web Scraping.pdf",
+    "page": 6
+  }
+]

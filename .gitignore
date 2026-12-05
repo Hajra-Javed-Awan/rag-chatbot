@@ -1,0 +1,21 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated data (har computer par khud banta hai)
+vectorstore/
+uploads/
+chats.db
+data/
+
+# Secrets / editor files
+.env
+.vscode/
+.idea/
+
+# Old evaluation backup
+eval/results/metrics_old.csv

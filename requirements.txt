@@ -1,0 +1,17 @@
+# PDF RAG Chatbot - Python libraries
+# Python 3.12 recommended. Install with:  pip install -r requirements.txt
+# Ollama is NOT a pip package: install it from https://ollama.com and run:  ollama pull qwen2.5:3b
+
+# Web server
+fastapi
+uvicorn
+python-multipart      # needed for file upload (UploadFile)
+
+# RAG: reading files, chunking, embeddings, vector database
+pypdf                 # read PDF files
+langchain-text-splitters   # splits text into chunks (RecursiveCharacterTextSplitter)
+sentence-transformers # embedding model (all-MiniLM-L6-v2)
+chromadb              # vector database
+
+# Talking to Ollama
+requests

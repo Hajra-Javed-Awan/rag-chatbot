@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAG Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>RAG Chatbot</h1>
+    <nav>
+      <button class="nav-btn active" data-tab="chat">Chat</button>
+      <button class="nav-btn" data-tab="metrics">Evaluation</button>
+    </nav>
+
+    <div class="chats-box">
+      <button id="new-chat-btn" class="new-chat-btn" type="button">+ New chat</button>
+      <h2>Chat history</h2>
+      <ul id="chat-list" class="chat-list"></ul>
+      <p id="chat-list-empty" class="chat-list-empty">No saved chats yet.</p>
+    </div>
+
+    <div class="upload-box">
+      <h2>Upload your file</h2>
+      <label id="drop-zone" class="drop-zone" for="file-input">
+        <span>Drop a PDF, Word (DOCX), CSV, TXT or MD file here<br />or click to browse</span>
+      </label>
+      <input id="file-input" type="file" accept=".pdf,.docx,.csv,.txt,.md" multiple hidden />
+      <p id="upload-status" class="upload-status"></p>
+    </div>
+
+    <div class="docs">
+      <h2><span id="docs-title">Documents</span> <span id="doc-count">0</span></h2>
+      <ul id="doc-list"></ul>
+      <p class="docs-hint">Click a file to choose it. Summary, key points and questions use the selected file.</p>
+      <button id="clear-btn" class="clear-btn" type="button" hidden>Remove my files</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Chat tab -->
+    <section id="tab-chat" class="tab active">
+      <div class="chat-toolbar">
+        <button id="download-btn" class="download-btn" type="button" disabled title="Ask a question first, then you can download this chat as a PDF">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="M7 11l5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span id="download-label">Download PDF</span>
+        </button>
+      </div>
+      <div id="chat" class="chat">
+        <div class="msg bot">Hello! Upload your PDF on the left, then ask any question about it.</div>
+      </div>
+      <div id="suggestions" class="suggestions" hidden>
+        <button type="button" class="chip" data-prompt="Summarize this PDF">Summarize this PDF</button>
+        <button type="button" class="chip" data-prompt="Give me key points">Give me key points</button>
+        <button type="button" class="chip" data-prompt="Create 5 questions from this PDF">Create 5 questions from this PDF</button>
+        <button type="button" class="chip chip-test" data-test="1">Take MCQ Test</button>
+        <button type="button" class="chip chip-compare" data-compare="1" hidden>Compare two files</button>
+      </div>
+      <div id="compare-box" class="compare-box" hidden>
+        <div class="compare-row">
+          <label>File A <select id="cmp-a"></select></label>
+          <label>File B <select id="cmp-b"></select></label>
+        </div>
+        <div class="compare-actions">
+          <button type="button" id="cmp-go" class="test-btn">Compare</button>
+          <button type="button" id="cmp-cancel" class="test-btn secondary">Cancel</button>
+        </div>
+        <p id="cmp-note" class="test-note" aria-live="polite"></p>
+      </div>
+      <form id="ask-form" class="ask-form">
+        <input id="question" type="text" placeholder="Ask a question..." autocomplete="off" required />
+        <select id="voice-lang" class="voice-lang" title="Language you will speak in" aria-label="Voice language">
+          <option value="english">English</option>
+          <option value="urdu">اردو</option>
+        </select>
+        <button type="button" id="mic-btn" class="mic-btn" title="Ask by voice" aria-label="Ask by voice">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 11a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+          </svg>
+        </button>
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+      <p id="voice-note" class="voice-note" aria-live="polite"></p>
+
+      <!-- MCQ Test Mode (replaces the chat view while a test is open) -->
+      <div id="test-panel" class="test-panel"></div>
+    </section>
+
+    <!-- Evaluation tab -->
+    <section id="tab-metrics" class="tab">
+      <h2>Evaluation Metrics</h2>
+      <p class="hint" id="metrics-hint"></p>
+      <div id="metric-cards" class="cards"></div>
+      <div id="metric-bars" class="bars"></div>
+      <div class="table-wrap">
+        <table id="metrics-table"></table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forward menu (opened by the arrow icon under an answer) -->
+  <div id="fwd-menu" class="fwd-menu" role="menu" hidden>
+    <button type="button" role="menuitem" id="fwd-share" data-act="share">Share...</button>
+    <button type="button" role="menuitem" data-act="whatsapp">WhatsApp</button>
+    <button type="button" role="menuitem" data-act="email">Email</button>
+  </div>
+
+  <!-- Hidden on screen. Filled with the chat only while printing / saving as PDF -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
