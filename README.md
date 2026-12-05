@@ -176,4 +176,9 @@ scripts/ingest.py       indexes the default library
 
 ## Author
 
-Built by **YOUR NAME** - [LinkedIn](https://www.linkedin.com/in/your-profile) | [GitHub](https://github.com/YOUR-USERNAME)
+Author: Hajra Javed Awan
+
+GitHub: GitHub
+---
+## Connect with Me
+[LinkedIn](https://www.linkedin.com/in/hajra-javed-awan-589925408/)
